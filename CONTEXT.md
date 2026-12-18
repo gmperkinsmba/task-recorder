@@ -11,3 +11,7 @@
 - Browser local storage is the record of saved macro steps and settings.
 - The synthetic CRM state exists only to demonstrate recording and replay.
 - No real user, employer, client, or customer records are included.
+
+## Local signing
+
+The optional per-app certificate fingerprint selects the same Keychain identity on each Mac build. The bundle identifier stays fixed. Signing failures stop the build.

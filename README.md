@@ -16,7 +16,7 @@ python build_desktop.py
 python install_desktop.py
 ```
 
-The app is ad-hoc signed for local use; it is not Developer ID signed or notarized. Launch **Task Recorder** from Finder and quit with ⌘Q. To uninstall, quit it and remove `~/Applications/Task Recorder.app`. Saved state remains in `~/.macroforge/state.json`; remove that folder only if you want to erase it. Build output stays in `dist/`.
+The app is ad-hoc signed by default for local use; it is not Developer ID signed or notarized. Launch **Task Recorder** from Finder and quit with ⌘Q. To uninstall, quit it and remove `~/Applications/Task Recorder.app`. Saved state remains in `~/.macroforge/state.json`; remove that folder only if you want to erase it. Build output stays in `dist/`.
 
 For development, run `python desktop.py` for the native shell. The native app starts its own loopback server on a temporary port.
 
@@ -43,3 +43,7 @@ MIT. See [LICENSE](LICENSE).
 **Optional browser version.** Requires Python 3.10 or later. Run `python3 server.py` from this folder, then open http://127.0.0.1:8342. Stop the server with Ctrl+C.
 
 For development, run `python server.py` for the browser version. The browser version uses port 8342. This package is built for macOS; other operating systems are untested.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.macroforge`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.
